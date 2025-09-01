@@ -1,0 +1,118 @@
+/* General Styling for FAQ Section */
+.faq-section {
+    font-family: Arial, sans-serif;
+    padding: 60px 20px;
+    background-color: #f8f8f8; /* Light background for the whole section */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.faq-title {
+    font-size: 3em;
+    font-weight: bold;
+    color: #0d0e11; /* Dark title */
+    margin-bottom: 10px;
+}
+
+.faq-subtitle {
+    font-size: 1.1em;
+    color: #666;
+}
+
+/* FAQ Container and Items */
+.faq-container {
+    width: 100%;
+    max-width: 800px; /* Adjust as needed */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+    border-radius: 10px;
+    overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+.faq-item {
+    background-color: #fff;
+    margin-bottom: 10px;
+    border-radius: 8px; /* Slightly rounded corners for each item */
+    overflow: hidden; /* For smooth answer animation */
+    transition: background-color 0.3s ease;
+}
+
+.faq-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-item.active {
+    background-color: #0d0e11; /* Dark background for active item, as in image */
+    color: #fff;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.faq-item.active .faq-question {
+    color: #fff; /* White text for active question */
+}
+
+.faq-question h3 {
+    margin: 0;
+    font-size: 1em; /* Adjust for readability */
+}
+
+.faq-toggle-icon {
+    font-size: 1.5em;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-toggle-icon {
+    transform: rotate(45deg); /* Rotate plus to become an X for active state */
+}
+
+.faq-answer {
+    padding: 0 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px; /* Adjust as needed to accommodate content */
+    padding: 10px 25px 20px;
+}
+
+.faq-answer p {
+    margin: 0;
+    line-height: 1.6;
+    color: #ccc; /* Lighter text for answer in active state */
+}
+
+.faq-item:not(.active) .faq-answer p {
+    color: #555; /* Darker text for answer in inactive state */
+}
+
+/* Specific styling for the first item as per the image */
+.faq-item:first-child.active .faq-question {
+    background-color: #0d0e11;
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+}
+
+.faq-item:first-child.active .faq-answer {
+    background-color: #0d0e11;
+    color: #fff;
+    border-radius: 0 0 8px 8px;
+}
